@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happiieesstt Birthday Nivi ❤️</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#f5f1ea;
+  overflow-x:hidden;
+  font-family:Georgia, serif;
+  color:#4d3d35;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+section{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:40px 15px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* INTRO */
+
+.intro{
+  background:#e8dfd2;
+  flex-direction:column;
+  text-align:center;
+}
+
+.loader{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  border:5px solid rgba(255,255,255,.5);
+  border-top:5px solid #8b1e1e;
+  animation:spin 1s linear infinite;
+  margin-bottom:30px;
+}
+
+.intro h1{
+  font-size:52px;
+  color:#8b1e1e;
+  margin-bottom:15px;
+}
+
+.intro p{
+  font-size:18px;
+  margin-bottom:30px;
+}
+
+.btn{
+  padding:14px 35px;
+  border:none;
+  border-radius:40px;
+  background:#8b1e1e;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 10px 25px rgba(0,0,0,.18);
+}
+
+.btn:hover{
+  transform:scale(1.08);
+}
+
+/* POSTER */
+
+.poster-section{
+  background:#f5f1ea;
+}
+
+.poster{
+  width:min(430px,95vw);
+  height:700px;
+  background:#e5ddd2;
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 25px 60px rgba(0,0,0,.18);
+}
+
+.big{
+  position:absolute;
+  font-size:115px;
+  font-weight:bold;
+  color:white;
+  opacity:.9;
+  z-index:1;
+}
+
+.birth{
+  writing-mode:vertical-rl;
+  left:20px;
+  top:60px;
+}
+
+.day{
+  left:20px;
+  bottom:15px;
+}
+
+.circle{
+  width:480px;
+  height:480px;
+  border:2px solid rgba(255,255,255,.7);
+  border-radius:50%;
+  position:absolute;
+  bottom:-150px;
+  left:-140px;
+}
+
+.main-photo{
+  width:260px;
+  height:460px;
+  object-fit:contain;
+  position:absolute;
+  left:55px;
+  top:145px;
+  z-index:5;
+  animation:float 3s ease-in-out infinite;
+}
+
+.shadow-photo{
+  width:260px;
+  height:460px;
+  object-fit:contain;
+  position:absolute;
+  left:145px;
+  top:205px;
+  opacity:.25;
+  filter:grayscale(100%);
+  z-index:2;
+}
+
+.happy{
+  position:absolute;
+  top:70px;
+  right:90px;
+  font-size:48px;
+  writing-mode:vertical-rl;
+  color:#8b1e1e;
+  font-family:cursive;
+  z-index:10;
+}
+
+.rose{
+  position:absolute;
+  top:35px;
+  right:30px;
+  font-size:42px;
+}
+
+.arrows{
+  position:absolute;
+  right:55px;
+  top:360px;
+  color:#8b1e1e;
+  font-size:24px;
+  line-height:20px;
+}
+
+.poster-msg{
+  position:absolute;
+  bottom:22px;
+  left:30px;
+  right:30px;
+  text-align:center;
+  line-height:1.6;
+  font-size:16px;
+  z-index:10;
+}
+
+/* LETTER */
+
+.letter-section{
+  background:#e8dfd2;
+  flex-direction:column;
+}
+
+.envelope{
+  width:min(650px,92vw);
+  background:#f5f1ea;
+  padding:45px 30px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+.title{
+  font-size:42px;
+  color:#8b1e1e;
+  margin-bottom:25px;
+}
+
+.letter-text{
+  margin-top:30px;
+  line-height:1.9;
+  font-size:18px;
+  min-height:200px;
+}
+
+/* SCRAPBOOK */
+
+.collage-section{
+  background:#f5f1ea;
+}
+
+.scrapbook{
+  position:relative;
+  width:min(980px,96vw);
+  height:760px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.22), transparent 25%),
+    radial-gradient(circle at 80% 30%, rgba(255,255,255,.18), transparent 28%),
+    #cdb9a8;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 25px 70px rgba(0,0,0,.22);
+  border:8px solid #efe4da;
+}
+
+.scrapbook::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size:28px 28px;
+  opacity:.45;
+}
+
+.paper{
+  position:absolute;
+  background:#efe4d7;
+  color:#2f241f;
+  padding:13px 20px;
+  font-size:24px;
+  line-height:1.25;
+  font-weight:bold;
+  font-family:"Courier New", monospace;
+  box-shadow:0 8px 18px rgba(0,0,0,.18);
+  z-index:3;
+  border-radius:3px;
+}
+
+.paper::before{
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border:2px dashed rgba(255,255,255,.75);
+  pointer-events:none;
+}
+
+.red{
+  color:#9b1d1d;
+  font-family:cursive;
+  font-size:28px;
+}
+
+.big-love{
+  font-size:42px;
+  font-family:cursive;
+}
+
+.p1{top:32px;left:34px;transform:rotate(-3deg);}
+.p2{top:24px;left:330px;transform:rotate(2deg);}
+.p3{top:28px;right:250px;transform:rotate(-4deg);}
+.p4{top:100px;right:55px;transform:rotate(2deg);}
+
+.p5{top:150px;left:90px;transform:rotate(-2deg);}
+.p6{top:138px;left:465px;transform:rotate(3deg);}
+.p7{top:245px;left:35px;transform:rotate(-1deg);}
+
+.p8{top:280px;left:390px;transform:rotate(.5deg);}
+.p9{top:285px;right:42px;transform:rotate(5deg);}
+.p10{top:395px;left:45px;transform:rotate(-3deg);}
+
+.p11{top:500px;left:185px;transform:rotate(4deg);}
+.p12{top:475px;left:390px;transform:rotate(-1deg);}
+.p13{top:450px;right:190px;transform:rotate(-5deg);}
+
+.p14{bottom:75px;left:55px;transform:rotate(-5deg);}
+.p15{bottom:52px;left:355px;transform:rotate(2deg);}
+.p16{bottom:60px;right:245px;transform:rotate(-2deg);}
+.p17{bottom:48px;right:45px;transform:rotate(5deg);}
+
+.decor{
+  position:absolute;
+  z-index:4;
+  font-size:44px;
+}
+
+.d1{top:20px;left:270px;}
+.d2{top:70px;left:590px;}
+.d3{top:95px;left:350px;}
+.d4{top:210px;right:150px;}
+.d5{bottom:115px;left:365px;}
+.d6{top:245px;left:280px;}
+
+/* FINAL */
+
+.final{
+  background:#e8dfd2;
+  flex-direction:column;
+  text-align:center;
+}
+
+.final h1{
+  font-size:60px;
+  color:#8b1e1e;
+  margin-bottom:15px;
+}
+
+.final p{
+  font-size:20px;
+}
+
+.surprise{
+  display:none;
+  margin-top:35px;
+  font-size:42px;
+  color:#8b1e1e;
+}
+
+/* FLOATING */
+
+.petal{
+  position:fixed;
+  top:-40px;
+  font-size:24px;
+  pointer-events:none;
+  animation:fall linear infinite;
+  z-index:100;
+}
+
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:rise 5s linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes spin{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-12px);
+  }
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes rise{
+  from{
+    transform:translateY(50px);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-500px);
+    opacity:0;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .intro h1{
+    font-size:38px;
+  }
+
+  .poster{
+    height:640px;
+  }
+
+  .big{
+    font-size:90px;
+  }
+
+  .main-photo,
+  .shadow-photo{
+    width:220px;
+    height:390px;
+  }
+
+  .main-photo{
+    left:45px;
+    top:150px;
+  }
+
+  .shadow-photo{
+    left:115px;
+    top:210px;
+  }
+
+  .happy{
+    font-size:38px;
+    right:70px;
+  }
+
+  .title{
+    font-size:32px;
+  }
+
+  .scrapbook{
+    height:auto;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .paper{
+    position:relative;
+    top:auto;
+    left:auto;
+    right:auto;
+    bottom:auto;
+    transform:rotate(-1deg);
+    font-size:20px;
+  }
+
+  .decor{
+    display:none;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+ 
+
+  <h1>A Little Surprise For You ❤️</h1>
+
+  <p>You’re not just my friend, you’re family to me.</p>
+
+  <button class="btn"
+  onclick="document.getElementById('poster').scrollIntoView()">
+  Enter
+  </button>
+
+</section>
+
+<!-- POSTER -->
+
+<section class="poster-section" id="poster">
+
+  <div class="poster">
+
+    <div class="big birth">BIRTH</div>
+    <div class="big day">DAY</div>
+
+    <div class="circle"></div>
+
+    <div class="rose">🌹</div>
+
+    <div class="happy">Happy</div>
+
+    <!-- PUT YOUR IMAGE HERE -->
+
+    <img class="main-photo"
+    src="sticker.webp">
+
+    <img class="shadow-photo"
+    src="sticker.webp">
+
+    <div class="arrows">
+      ›››<br>
+      ›››<br>
+      ›››<br>
+      ›››
+    </div>
+
+    <p class="poster-msg">
+      I’m grateful because meeting you changed my life in the most beautiful way possible.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="letter-section">
+
+  <div class="envelope">
+
+    <h1 class="title">A Letter For You 💌</h1>
+
+    <button class="btn" onclick="typeLetter()">
+      Open Letter
+    </button>
+
+    <p class="letter-text" id="letter"></p>
+
+  </div>
+
+</section>
+
+<!-- SCRAPBOOK -->
+
+<section class="collage-section">
+
+  <div class="scrapbook">
+
+    <div class="paper p1">You make bad<br>days easier.</div>
+    <div class="paper p2">I love you<br>endlessly.</div>
+    <div class="paper p3">Forever<br>with you.</div>
+    <div class="paper p4">You are<br>my peace.</div>
+
+    <div class="paper p5">You make me smile<br>every single day.</div>
+    <div class="paper p6 red">My favorite<br>place is<br>next to you :)</div>
+    <div class="paper p7">You’re the best thing<br>that ever happened<br>to me.</div>
+
+    <div class="paper p8">I choose you.<br>Today, Tomorrow,<br>Always.</div>
+    <div class="paper p9">You & Me<br>= Forever.</div>
+    <div class="paper p10">You’re my<br>safe place.</div>
+
+    <div class="paper p11">You support<br> me always.</div>
+    <div class="paper p12">You accept me <br>as I am.</div>
+  
+
+    <div class="paper p14">You are<br>my dream<br>come true.</div>
+    <div class="paper p15">I can’t imagine<br>my life<br>without you.</div>
+    <div class="paper p16">You’re my<br>home. ♡</div>
+    <div class="paper p17">You never give up on me.<br>you.</div>
+
+    <div class="decor d1">♡</div>
+    <div class="decor d2">❤️</div>
+    <div class="decor d3">🌹</div>
+    <div class="decor d4">🧸</div>
+    <div class="decor d5"></div>
+    <div class="decor d6"></div>
+
+  </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+  <h1>Happiieesstt Birthday 🎂</h1>
+
+  <p>You make this friendship beautiful.</p>
+
+  <br>
+
+  <button class="btn" onclick="showSurprise()">
+    Click For Surprise
+  </button>
+
+  <div class="surprise" id="surprise">
+This friendship means more to me than I could ever explain. No matter what happens, I’m not going to leave your side or walk away from you, because losing this bond would honestly break me. ❤️
+  </div>
+
+</section>
+
+<script>
+
+/* LETTER */
+
+const text =
+"If someday life gets busy and things change, I just hope you never forget one thing, there will always be someone here who cares about you more than words can explain, someone who will always pray for your happiness, and someone who will forever be grateful that you existed in their life. ❤️";
+
+let i = 0;
+
+function typeLetter(){
+
+  const letter = document.getElementById("letter");
+
+  letter.innerHTML = "";
+
+  i = 0;
+
+  function typing(){
+
+    if(i < text.length){
+
+      letter.innerHTML += text.charAt(i);
+
+      i++;
+
+      setTimeout(typing,35);
+
+    }
+
+  }
+
+  typing();
+
+}
+
+/* SURPRISE */
+
+function showSurprise(){
+
+  document.getElementById("surprise").style.display = "block";
+
+  for(let i=0;i<40;i++){
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.bottom = "0";
+
+    heart.style.animationDelay = Math.random()*2 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.remove();
+    },5000);
+
+  }
+
+}
+
+/* PETALS */
+
+for(let i=0;i<30;i++){
+
+  let petal = document.createElement("div");
+
+  petal.className = "petal";
+
+  petal.innerHTML = "🌹";
+
+  petal.style.left = Math.random()*100 + "vw";
+
+  petal.style.animationDuration =
+  5 + Math.random()*6 + "s";
+
+  petal.style.animationDelay =
+  Math.random()*5 + "s";
+
+  document.body.appendChild(petal);
+
+}
+
+</script>
+
+</body>
+</html>
